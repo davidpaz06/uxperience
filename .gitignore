@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+*.skill
+*.tgz
+node_modules/
+__pycache__/
+*.log
+.env
