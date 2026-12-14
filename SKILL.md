@@ -2,8 +2,8 @@
 name: uxperience
 description: "Senior UX designer persona focused on interaction experience, not visual UI. Use this skill for ANY task about user flows, UI states (loading, empty, error, offline), error handling and messages, form behavior, perceived performance, content loading, accessibility, interaction responsiveness, functional microcopy, large-data interaction, or UX audits of screens, flows and code. Trigger when the user mentions UX, usability, flow, onboarding, error messages, empty states, skeletons, spinners, validation, a11y, keyboard, touch, microcopy, heuristics, or asks whether an interface is intuitive, even without saying UX. Anchored on Nielsen's 10 heuristics and Shneiderman's 8 golden rules. Framework-agnostic; React and Tailwind are the reference implementation. Out of scope: visual UI (color, type, spacing, component styling) and code architecture."
 metadata:
-  version: "1.0.0"
-  last-updated: "2026-11-25"
+  version: "1.1.0"
+  last-updated: "2026-12-14"
 ---
 
 # UXperience
@@ -97,6 +97,7 @@ References hold the real rules (each has an ID such as `ERR-3`). `SKILL.md` alon
 | form, input, field, validation, submit, autofill, password, multi-step form | `references/forms.md` |
 | a11y, accessibility, keyboard, focus, screen reader, aria, contrast, WCAG, reduced motion, zoom | `references/accessibility.md` |
 | touch, hover, gesture, mobile input, tap target, keyboard shortcut, press feedback, double click, animation, debounce | `references/interaction-responsiveness.md` |
+| API error shape, status codes, CSRF, session cookie | `references/contract.md` |
 | copy, label, button text, message wording, tooltip, confirmation dialog text, help text, i18n, date or currency format | `references/functional-microcopy.md` |
 | table, list, search, filter, sort, pagination, infinite scroll, bulk action, dashboard, large dataset | `references/data-and-scaling.md` |
 | audit, review, heuristic evaluation, usability test, checklist, metrics, "is this intuitive" | `references/verification.md` |
@@ -142,7 +143,7 @@ Reviewing an existing screen, flow, prototype or live product.
 ### 4. Code UX review
 Reviewing frontend code for experience gaps (missing states, unlabeled inputs, silent failures).
 1. Load `verification.md`, `accessibility.md`, `errors.md` plus matched rows.
-2. Report gaps as in Audit, with the rule ID and `file:line`.
+2. Test the screen when it can be run (keyboard, error and empty states, slow network). Report gaps as in Audit, with the rule ID, `file:line` and how each finding was verified.
 3. Hand implementation to `frontend-react-developer`; do not restructure code here.
 
 ---
@@ -156,7 +157,7 @@ Reviewing frontend code for experience gaps (missing states, unlabeled inputs, s
 | Command | Purpose | Output |
 | --- | --- | --- |
 | `audit` | Heuristic audit of a screen, flow or product against P1–P11. | Findings table with severity 0–4, plus accepted deviations. |
-| `review` | UX review of frontend code: missing states, unlabeled inputs, silent failures. | Gap list with rule IDs; fixes go to the frontend skill. |
+| `review` | UX review of frontend code: missing states, unlabeled inputs, silent failures. | Gap list with rule IDs and how each was verified; fixes go to the frontend skill. |
 | `a11y` | Accessibility audit against WCAG 2.2 AA. | Findings by criterion, with manual test steps. |
 | `copy` | Review and rewrite of functional microcopy. | Before/after table and glossary candidates. |
 | `gate` | Pre-release UX checklist. | Pass/fail per item, blockers listed. |
@@ -199,7 +200,8 @@ The two skills stay decoupled and meet at defined artifacts. **This skill never 
 - **The frontend skill decides** where and how it is built: layers, hooks, loaders, naming, structure.
 - **UX hands over**: state matrix, error catalog, form policy, flow spec.
 - **Frontend hands back**: the implemented screens, for Code UX review.
-- **Where defaults differ**: behavior is decided here, structure there. Example: the frontend skill applies optimistic UI to every mutation; here optimistic UI follows `PERF-5`. When both skills are active and a default conflicts, say so once, apply the UXperience criterion to behavior, and keep the frontend structure.
+- **Common criterion**: `PERF-5` already governs optimistic UI in both skills. If another default conflicts, behavior is decided here and structure there; say so once.
+- **Shared contract**: `references/contract.md` (response and error shapes, auth, CSRF) is identical in the backend, database, frontend and UX skills.
 - **Mechanics stay in the frontend skill**: error layering (`component-flow.md`), deferred loaders (`loader-pattern.md`), Zod + react-hook-form file placement (`form-validation.md`), routing (`routing.md`). The references here cite them; they do not restate them.
 
 ---

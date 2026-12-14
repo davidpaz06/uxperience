@@ -11,6 +11,11 @@ Framework-agnostic rules with React + Tailwind as the reference implementation. 
 - Specifies forms, loading strategies, error handling, microcopy and data-heavy views.
 - Records justified departures from its own rules (Deviation Protocol, `UXD-NNN` records).
 - Plans usability tests.
+- Code reviews test the screen when possible and state how each finding was verified.
+
+## Shared contract
+
+`references/contract.md` is identical in the backend, database, frontend and UX skills; `node scripts/check-contract.mjs` detects divergences. `PERF-5` is the common criterion for optimistic UI.
 
 ## Usage
 
@@ -39,8 +44,10 @@ Specs for each command: `references/commands/`.
 
 ```
 SKILL.md                      persona, defaults, deviation protocol, principles, workflows, commands
+references/contract.md        contract shared with the sibling skills
 references/                   10 reference files with rule IDs (FL, ERR, PERF, LOAD, FORM, A11Y, INT, COPY, DATA, VER)
 references/commands/          one spec per command
+scripts/check-contract.mjs    detects contract divergences
 templates/                    flow spec, state matrix, error catalog, form policy, audit report, UXD record, test plan
 ```
 

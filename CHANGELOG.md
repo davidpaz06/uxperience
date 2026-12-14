@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-12-14
+
+- Added `references/contract.md`, shared with the backend, database and frontend skills, and `scripts/check-contract.mjs`.
+- Code reviews test the screen when possible and state how each finding was verified (`VER-0`).
+- `errors.md` uses the frontend skill's `ApiError` instead of describing what the client lacked.
+- `PERF-5` is now the common optimistic UI criterion, not a conflict between skills.
+
 ## 1.0.0 - 2026-11-25
 
 Initial release.

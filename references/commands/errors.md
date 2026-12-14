@@ -23,4 +23,4 @@
 
 ## Notes
 
-- The mapping of API errors to classes needs an HTTP status in the error object; flag it if the project's client does not provide one (see `errors.md`).
+- Map API errors to classes from `ApiError.status` and `ApiError.code` (see `errors.md` and `contract.md`); flag a project whose client doesn't throw it.

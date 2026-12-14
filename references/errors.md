@@ -48,14 +48,10 @@ The frontend skill's `component-flow.md` defines which layer catches what (API c
 
 ## React + Tailwind reference
 
-The frontend skill's API client throws `Error(message)` with the backend text. To map classes the UI needs the status. Add it in the project (a frontend-skill matter; do not restructure here):
+The frontend skill's `request()` helper throws `ApiError` with `status` and `code` (the `error` field of the contract's error body, see `contract.md`). Map classes from them; never show `message` from a 5xx.
 
 ```ts
-export class ApiError extends Error {
-  constructor(message: string, readonly status: number) {
-    super(message);
-  }
-}
+import { ApiError } from '@/api/ApiError';
 
 export function toUserMessage(error: unknown): string {
   if (error instanceof TypeError) return "We can't reach the server. Check your connection and try again.";

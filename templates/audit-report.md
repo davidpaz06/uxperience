@@ -19,7 +19,7 @@ Severity (Nielsen): 0 not a problem · 1 cosmetic · 2 minor · 3 major · 4 cat
 | --- | --- | --- | --- | --- | --- | --- |
 | F-01 | P9 · N9 | `ERR-3` | Checkout, payment error | Shows "Error 500" with no action | 4 | Message with cause and retry; keep the cart |
 
-(Add a `File:line` column for code reviews, and a WCAG criterion + level column for accessibility audits.)
+(Add `File:line` and `Verified by` columns for code reviews, and a WCAG criterion + level column for accessibility audits.)
 
 ## Accepted deviations
 

@@ -6,6 +6,8 @@ How to check that a design or implementation actually delivers the experience. H
 
 ## Rules
 
+- **VER-0 Say how it was verified.** Test the screen when possible; every finding states whether it was tested on screen, by an automated test or only read in code.
+
 - **VER-1 Audit procedure.** Scope (task, user, device class) → list the tasks → walk each task once per principle → record findings with evidence → rate severity → propose fixes → note what to validate with users.
 - **VER-2 Severity scale (Nielsen 0–4).** 0 = not a usability problem; 1 = cosmetic, fix if time allows; 2 = minor, low priority; 3 = major, high priority; 4 = catastrophe, fix before release. Judge by **frequency** (how often it occurs), **impact** (how hard it is to overcome) and **persistence** (whether users learn to avoid it).
 - **VER-3 Findings format.** `ID | Principle | Rule | Location | Evidence | Severity | Fix`. Evidence is something observable (a step, a screenshot, a line of code), not an opinion.

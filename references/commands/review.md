@@ -16,13 +16,14 @@
 4. Check accessibility basics: accessible names, focus handling, live regions, keyboard operability.
 5. Check error handling: user-facing messages mapped from errors (`ERR-3`), scoped placement, rollback notices.
 6. Check interaction: double submit, stale responses, hover-only behavior, pending states.
-7. Map every gap to a rule ID, a `file:line` and a severity.
+7. When the screen can be run, test it: trigger the error, empty and loading states, use it with the keyboard only. Say so when it can't be run.
+8. Map every gap to a rule ID, a `file:line`, a severity and how it was verified: *tested on screen*, *automated test* or *code reading only*.
 
 ## Output
 
-Use the findings table of `templates/audit-report.md` with an extra `File:line` column. Group by file. End with: "Implementation is handed to `frontend-react-developer`".
+Use the findings table of `templates/audit-report.md` with extra `File:line` and `Verified by` columns. Group by file. End with: "Implementation is handed to `frontend-react-developer`".
 
 ## Notes
 
 - This command does not restructure code or rename files; structure belongs to the frontend skill.
-- Where the frontend skill's default conflicts with a rule here (for example optimistic UI on every mutation), report it once as a conflict with the criterion, not as a defect.
+- `PERF-5` is the common criterion for optimistic UI in both skills: an optimistic mutation that doesn't meet it is a gap. Other conflicts between defaults are reported once, not as defects.
